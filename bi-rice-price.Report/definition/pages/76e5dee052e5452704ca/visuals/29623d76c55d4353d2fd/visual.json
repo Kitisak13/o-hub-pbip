@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "29623d76c55d4353d2fd",
   "position": {
-    "x": 228.62265221421222,
-    "y": 149.06571960841072,
+    "x": 227.08829568788502,
+    "y": 155.44734526254032,
     "z": 9500,
-    "height": 285,
-    "width": 1026.25,
+    "height": 350,
+    "width": 696,
     "tabOrder": 0
   },
   "visual": {
@@ -1843,7 +1843,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -1869,7 +1869,18 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F766E'"
+                    }
+                  }
                 }
               }
             }
@@ -1882,14 +1893,14 @@
             "spaceAboveSubtitle": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "2D"
                 }
               }
             },
             "spaceAbovePlotArea": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "62D"
                 }
               }
             }

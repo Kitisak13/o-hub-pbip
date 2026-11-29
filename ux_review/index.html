@@ -1,0 +1,2026 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORYZA HUB — Power BI UX/UI Redesign Wireframe</title>
+  <style>
+    /* ==========================================================================
+       UX/UI DESIGN DECISION 1: EXECUTIVE COLOR SYSTEM & WCAG ACCESSIBILITY
+       - Replaced the heavy saturated teal outer border frame from the original
+         report with a calm neutral canvas (#F4F6F9) and crisp white cards (#FFFFFF).
+       - Preserved ORYZA HUB's brand identity via a refined Deep Slate-Teal (#0B4F59)
+         that passes WCAG AAA contrast (>= 8.5:1 with white text).
+       - Added semantic variance colors paired with directional glyphs (▲ / ▼)
+         so colorblind users never rely on hue alone to read MoM% / YoY% changes.
+       ========================================================================== */
+    :root {
+      --bg-canvas: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+
+      --brand-900: #083b44;
+      --brand-800: #0b4f59;
+      --brand-700: #0e6b78;
+      --brand-600: #0d8291;
+      --brand-100: #e0f2f4;
+      --brand-50: #f0f9fa;
+
+      --pos-ink: #047857;
+      --pos-bg: #ecfdf5;
+      --pos-border: #a7f3d0;
+
+      --neg-ink: #b91c1c;
+      --neg-bg: #fef2f2;
+      --neg-border: #fecaca;
+
+      --warn-ink: #92400e;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+
+      --info-ink: #1e40af;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+
+      /* Colorblind-safe categorical palette (Okabe-Ito inspired) for max 4 chart series */
+      --series-1: #0b4f59; /* Deep Teal */
+      --series-2: #d97706; /* Warm Amber */
+      --series-3: #2563eb; /* Royal Blue */
+      --series-4: #7c3aed; /* Muted Violet */
+
+      /* ==========================================================================
+         UX/UI DESIGN DECISION 2: 8-PX SPACING GRID & CONSISTENT ELEVATION
+         - Replaces inconsistent margins, clipped edges, and nested borders with a
+           strict 4/8/12/16/24px spacing scale suitable for a 16:9 Power BI canvas.
+         ========================================================================== */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+
+      /* ==========================================================================
+         UX/UI DESIGN DECISION 3: TYPOGRAPHY & THAI/ENGLISH READABILITY
+         - System sans-serif + Thai-optimized fallback stack with tabular numerals
+           (font-variant-numeric: tabular-nums) so prices and percentages align vertically.
+         ========================================================================== */
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Noto Sans Thai", "Sarabun", Tahoma, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.45;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       PROTOTYPE META BAR (Allows switching Layout A vs B & UX Rationale Callouts)
+       ========================================================================== */
+    .proto-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: var(--space-2) var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .proto-banner-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .sample-badge {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .proto-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .proto-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .proto-btn:hover {
+      background: #334155;
+    }
+
+    .proto-btn[aria-pressed="true"] {
+      background: var(--brand-600);
+      color: #ffffff;
+      border-color: #22d3ee;
+    }
+
+    .proto-btn:focus-visible,
+    .nav-btn:focus-visible,
+    .tab-btn:focus-visible,
+    .chip-btn:focus-visible,
+    .seg-btn:focus-visible,
+    .btn-reset:focus-visible,
+    .mobile-toggle:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       UX/UI DESIGN DECISION 4: CLEAN APP SHELL & ALTERNATIVE LAYOUT ARCHITECTURE
+       - Layout A (Default): Slim 220px left rail without thick outer frame or
+         nested double-bordered button boxes.
+       - Layout B (Alternative): Top navigation bar maximizing horizontal canvas
+         space for wide tables and multi-chart grids.
+       ========================================================================== */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: calc(100vh - 41px);
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Alternative Layout B: Top Navigation Mode */
+    .app-shell.layout-topnav {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: var(--brand-900);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-5) var(--space-4);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .app-shell.layout-topnav .sidebar {
+      flex-direction: row;
+      align-items: center;
+      padding: var(--space-3) var(--space-6);
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .app-shell.layout-topnav .brand-block {
+      margin-bottom: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #14b8a6, #0d8291);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #042f2e;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       UX/UI DESIGN DECISION 5: SINGLE-CONTAINER NAVIGATION BUTTONS
+       - Removed the redundant outer white rectangle around rounded pill buttons.
+       - Active page uses a clear high-contrast fill + 3px left accent indicator.
+       ========================================================================== */
+    .nav-section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin: 0 0 var(--space-2) var(--space-2);
+      font-weight: 600;
+    }
+
+    .app-shell.layout-topnav .nav-section-label {
+      display: none;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .app-shell.layout-topnav .nav-list {
+      flex-direction: row;
+      gap: var(--space-2);
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      position: relative;
+    }
+
+    .app-shell.layout-topnav .nav-btn {
+      width: auto;
+      gap: var(--space-2);
+      padding: 8px 14px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: var(--brand-700);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 3px 0 0 #2dd4bf;
+    }
+
+    .app-shell.layout-topnav .nav-btn.active {
+      box-shadow: inset 0 -3px 0 #2dd4bf;
+    }
+
+    .nav-meta {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.75;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: var(--space-4);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .app-shell.layout-topnav .sidebar-footer {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    /* ==========================================================================
+       MAIN WORKSPACE & HEADER HIERARCHY
+       ========================================================================== */
+    .workspace {
+      padding: var(--space-5) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .report-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-meta-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       UX/UI DESIGN DECISION 6: HIGH-CONTRAST MARKET SENTIMENT PILL
+       - Fixes the critical accessibility bug in the original report where white
+         "Market Sentiment: Mild Bearish..." text overlapped a light background.
+       ========================================================================== */
+    .sentiment-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid var(--warn-border);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .freshness-tag {
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       UX/UI DESIGN DECISION 7: UNIFIED GLOBAL FILTER & SLICER PANEL
+       - Consolidates Category Tabs, Crop Vintage toggle, Time Horizon presets,
+         and ONE explicit "Reset Filters" button in a single dedicated zone.
+       - Eliminates the duplicate reset buttons and the redundant X-axis zoom slider.
+       ========================================================================== */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      position: relative;
+    }
+
+    .filter-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: var(--space-3);
+    }
+
+    .category-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--brand-100);
+      color: var(--brand-900);
+      border-color: #99dce3;
+    }
+
+    .slicer-controls-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand-800);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      border-color: var(--ink-muted);
+    }
+
+    .filter-count-pill {
+      background: var(--brand-800);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0 6px;
+      font-size: 11px;
+    }
+
+    /* Sub-product filter chips with explicit selected/unselected visual state */
+    .filter-row-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .chip-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--brand-700);
+      background: var(--brand-50);
+    }
+
+    .chip-btn.selected {
+      background: var(--brand-800);
+      color: #ffffff;
+      border-color: var(--brand-800);
+      font-weight: 600;
+    }
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .guardrail-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       UX/UI DESIGN DECISION 8: NON-SCROLLING EXECUTIVE KPI STRIP (4 CARDS MAX)
+       - Replaces the horizontally scrolling 12-card slicer row and uniform "0.00% DoD"
+         metrics with 4 executive KPI cards displaying Spot Price, meaningful MoM%/YoY%
+         deltas, and 6-month trajectory sparklines.
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+      position: relative;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .kpi-unit {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .kpi-deltas {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .delta-pill.up {
+      color: var(--pos-ink);
+      background: var(--pos-bg);
+      border-color: var(--pos-border);
+    }
+
+    .delta-pill.down {
+      color: var(--neg-ink);
+      background: var(--neg-bg);
+      border-color: var(--neg-border);
+    }
+
+    .delta-pill.flat {
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border-color: var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       UX/UI DESIGN DECISION 9: 8/4 ASYMMETRIC CHART GRID (TREND + RANKING)
+       - Left (2/3 width): Focused multi-line trend capped at <=4 grades with
+         direct end-of-line labels and clean gridlines (solves spaghetti chart).
+       - Right (1/3 width): Ranked horizontal bar chart for MoM% / YoY% variance
+         so users can spot top movers instantaneously.
+       ========================================================================== */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .svg-chart-wrap {
+      width: 100%;
+      height: 270px;
+      position: relative;
+    }
+
+    .svg-chart-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      top: 10px;
+      left: 56px;
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      z-index: 5;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    /* Ranked Bar Chart Placeholder */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-row-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* ==========================================================================
+       UX/UI DESIGN DECISION 10: PRODUCT-AS-ROWS MATRIX TABLE (NO HORIZONTAL SCROLL)
+       - Pivots products to rows instead of 36 horizontal columns, eliminating
+         right-edge text clipping (+39.38% cut off in original) and scroll fatigue.
+       - Includes toggle to inspect the original Monthly Breakdown view cleanly.
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    thead th.right,
+    tbody td.right {
+      text-align: right;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .grade-name {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .crop-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--info-bg);
+      color: var(--info-ink);
+      border: 1px solid var(--info-border);
+    }
+
+    /* ==========================================================================
+       TOGGLEABLE UX RATIONALE ANNOTATIONS (Explains key UX decisions in-canvas)
+       ========================================================================== */
+    .ux-note {
+      display: none;
+      background: var(--info-bg);
+      border: 1px dashed #3b82f6;
+      color: #1e3a8a;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    body.show-ux-notes .ux-note {
+      display: block;
+    }
+
+    .ux-note strong {
+      font-weight: 700;
+    }
+
+    .empty-state {
+      padding: var(--space-6);
+      text-align: center;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+    }
+
+    /* Mobile navigation toggle */
+    .mobile-bar {
+      display: none;
+      background: var(--brand-900);
+      color: #ffffff;
+      padding: var(--space-3) var(--space-4);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-toggle {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Power BI Desktop 16:9 -> Tablet -> Mobile Layout)
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .chart-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .mobile-bar {
+        display: flex;
+      }
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        display: none;
+      }
+      .sidebar.mobile-open {
+        display: flex;
+      }
+      .workspace {
+        padding: var(--space-4);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .report-title {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body class="show-ux-notes">
+
+  <!-- PROTOTYPE UTILITY BAR: Transparently labels wireframe/sample data & provides layout/annotation toggles -->
+  <div class="proto-banner" role="region" aria-label="Prototype Controls">
+    <div class="proto-banner-left">
+      <span class="sample-badge">Wireframe / Sample Data</span>
+      <span>Power BI UX/UI Redesign Concept — Real figures shown for Broken Rice (ปลายข้าว) from screenshot; additional filters use illustrative placeholders.</span>
+    </div>
+    <div class="proto-controls">
+      <button type="button" class="proto-btn" id="btnToggleNotes" aria-pressed="true">
+        UX Design Callouts: On
+      </button>
+      <button type="button" class="proto-btn" id="btnToggleLayout" aria-pressed="false">
+        Layout: Left Rail (Switch to Top Nav)
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE HEADER (Visible only below 820px to demonstrate Power BI Mobile responsiveness) -->
+  <div class="mobile-bar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="brand-mark" aria-hidden="true">OH</span>
+      <strong>ORYZA HUB</strong>
+    </div>
+    <button type="button" class="mobile-toggle" id="btnMobileMenu" aria-expanded="false">
+      Menu &amp; Pages
+    </button>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- ========================================================================
+         NAVIGATION RAIL: Clean single-layer buttons without double-border boxes.
+         Reset Filter was moved OUT of the page navigation rail into the Filter Bar.
+         ======================================================================== -->
+    <aside class="sidebar" id="sidebarNav" aria-label="Report Pages">
+      <div>
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">OH</div>
+          <div>
+            <div class="brand-title">ORYZA HUB</div>
+            <div class="brand-subtitle">Rice Price Intelligence</div>
+          </div>
+        </div>
+
+        <div class="nav-section-label">Report Views</div>
+        <nav class="nav-list" id="pageNav">
+          <button type="button" class="nav-btn" data-page="ORYZA FOB">
+            <span>ORYZA FOB</span>
+            <span class="nav-meta">USD/MT</span>
+          </button>
+          <button type="button" class="nav-btn" data-page="CPI PRICE">
+            <span>CPI PRICE</span>
+            <span class="nav-meta">Index</span>
+          </button>
+          <button type="button" class="nav-btn active" data-page="DIT PRICE" aria-current="page">
+            <span>DIT PRICE</span>
+            <span class="nav-meta">THB/kg</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>Source: Dept. of Internal Trade (DIT)</div>
+        <div style="margin-top:4px;">Data Model v2.4 · Daily Sync</div>
+      </div>
+    </aside>
+
+    <!-- MAIN REPORT CANVAS -->
+    <main class="workspace">
+
+      <!-- UX RATIONALE CALLOUT: SHELL & NAVIGATION -->
+      <div class="ux-note">
+        <strong>1. Shell &amp; Navigation Fix:</strong> Removed the heavy outer teal frame and double-bordered sidebar buttons to reclaim ~12% canvas space. Moved <em>Reset Filter</em> out of the sidebar and merged it with the top-right undo icon into a single explicit control inside the Filter Bar.
+      </div>
+
+      <!-- HEADER WITH CLEAR VISUAL HIERARCHY & LEGIBLE SENTIMENT CALLOUT -->
+      <header class="report-header">
+        <div>
+          <div class="breadcrumb" id="breadcrumbText">ORYZA HUB &rsaquo; Domestic Wholesale (DIT) &rsaquo; ปลายข้าว (Broken Rice)</div>
+          <h1 class="report-title" id="pageTitle">DIT Domestic Rice Price Monitor (THB/kg)</h1>
+        </div>
+        <div class="header-meta-group">
+          <div class="sentiment-badge" title="Rescued from low-contrast white-on-light text in original chart header">
+            <span aria-hidden="true">&#9660;</span>
+            <span id="sentimentText">Market Sentiment: Mild Bearish (0.0% DoD | +8.0% MoM)</span>
+          </div>
+          <div class="freshness-tag num">As of 27 Nov 2026</div>
+        </div>
+      </header>
+
+      <!-- ======================================================================
+           CONSOLIDATED SLICER & FILTER PANEL
+           Separates Category, Crop Vintage (Regular vs New Crop), Time Horizon,
+           and Sub-Product chips with clear active states.
+           ====================================================================== -->
+      <section class="filter-panel" aria-label="Report Filters and Slicers">
+        <div class="ux-note">
+          <strong>2. Consolidated Slicers &amp; Crop Vintage Toggle:</strong> Added a dedicated <em>Crop Vintage</em> slicer (All / Regular / New Crop ใหม่) so duplicate grades don't overcrowd KPIs and columns. Replaced the redundant chart zoom slider + dual date pickers with quick horizon presets (6M, 1Y, 3Y, 5Y) and high-contrast selected states on sub-product pills.
+        </div>
+
+        <div class="filter-row-top">
+          <div class="category-tabs" role="tablist" aria-label="Rice Product Categories" id="categoryTabs">
+            <button type="button" class="tab-btn" data-cat="fragrant">ข้าวหอม (Fragrant)</button>
+            <button type="button" class="tab-btn" data-cat="pathum">ข้าวปทุมฯ (Pathum)</button>
+            <button type="button" class="tab-btn" data-cat="white">ข้าวขาว (White)</button>
+            <button type="button" class="tab-btn active" data-cat="broken">ปลายข้าว (Broken)</button>
+            <button type="button" class="tab-btn" data-cat="parboiled">ข้าวนึ่ง (Parboiled)</button>
+            <button type="button" class="tab-btn" data-cat="glutinous">ข้าวเหนียว (Glutinous)</button>
+          </div>
+
+          <div class="slicer-controls-right">
+            <div class="control-group">
+              <span class="control-label">Crop:</span>
+              <div class="segmented" id="cropFilter" role="group" aria-label="Crop Vintage Filter">
+                <button type="button" class="seg-btn active" data-crop="regular">Regular</button>
+                <button type="button" class="seg-btn" data-crop="new">New (ใหม่)</button>
+                <button type="button" class="seg-btn" data-crop="all">All</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Horizon:</span>
+              <div class="segmented" id="horizonFilter" role="group" aria-label="Date Horizon">
+                <button type="button" class="seg-btn" data-horizon="6">6M</button>
+                <button type="button" class="seg-btn" data-horizon="12">1Y</button>
+                <button type="button" class="seg-btn" data-horizon="36">3Y</button>
+                <button type="button" class="seg-btn active" data-horizon="60">5Y (2021–26)</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-reset" id="btnResetFilters" title="Reset all slicers on this page to default">
+              <span aria-hidden="true">&#8634;</span>
+              <span>Reset Filters</span>
+              <span class="filter-count-pill num" id="activeFilterBadge">3</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-row-bottom">
+          <div class="chip-group" id="productChips" aria-label="Sub-Product Selection">
+            <!-- Populated dynamically by JS -->
+          </div>
+          <div class="guardrail-note" id="selectionHint">
+            Showing 3 of 5 grades (UX guardrail: max 4 lines recommended for chart readability)
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           EXECUTIVE KPI ROW (4 fixed cards, zero horizontal scrollbar)
+           ====================================================================== -->
+      <div class="ux-note">
+        <strong>3. Executive KPI Cards:</strong> Replaced the horizontally scrolling 12-card multi-row visual (where every card showed static <em>0.00% DoD</em>) with 4 fixed summary cards featuring Spot Price, meaningful <em>MoM % &amp; YoY %</em> deltas, and 6-month trend sparklines.
+      </div>
+      <section class="kpi-grid" id="kpiGrid" aria-label="Key Performance Indicators">
+        <!-- Populated dynamically by JS -->
+      </section>
+
+      <!-- ======================================================================
+           PRIMARY & SECONDARY VISUALS (Focused Trend Line + Variance Ranking)
+           ====================================================================== -->
+      <div class="ux-note">
+        <strong>4. De-Cluttered Chart Selection:</strong> Split the overloaded 12-line "spaghetti chart" into (Left) a clean comparison line chart limited to selected focus grades with direct end labels, and (Right) a ranked horizontal variance bar chart so executives immediately spot top MoM/YoY movers.
+      </div>
+      <section class="chart-grid" aria-label="Price Trend and Variance Charts">
+        <!-- Primary Line Chart Placeholder -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="lineChartTitle">Historical Wholesale Price Trajectory (THB/kg)</h2>
+              <p class="card-subtitle" id="lineChartSub">Selected grades over 5Y window (Jan 2021 – Nov 2026) · Dashed line = Selected Avg</p>
+            </div>
+            <div class="chart-legend" id="lineLegend"></div>
+          </div>
+
+          <div class="svg-chart-wrap" id="lineChartContainer">
+            <div class="chart-tooltip num" id="chartTooltip" role="status" aria-live="polite"></div>
+            <svg id="lineSvg" viewBox="0 0 720 260" preserveAspectRatio="none" aria-label="Sample price trend line chart placeholder"></svg>
+          </div>
+        </article>
+
+        <!-- Secondary Ranked Variance Chart Placeholder -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Momentum Ranking by Grade</h2>
+              <p class="card-subtitle">Nov 2026 percentage change comparison</p>
+            </div>
+            <div class="segmented" id="varianceMetricToggle" role="group" aria-label="Variance Metric">
+              <button type="button" class="seg-btn active" data-metric="mom">MoM %</button>
+              <button type="button" class="seg-btn" data-metric="yoy">YoY %</button>
+            </div>
+          </div>
+
+          <div class="bar-list" id="varianceBarList">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </article>
+      </section>
+
+      <!-- ======================================================================
+           REDESIGNED DETAIL MATRIX (Products on Rows = Zero Clipped Columns)
+           ====================================================================== -->
+      <section class="card" aria-label="Detailed Price Matrix">
+        <div class="ux-note">
+          <strong>5. Transposed Product-First Matrix:</strong> The original matrix placed 12 products across 36 horizontal columns, forcing horizontal scrolling and clipping right-edge numbers (+39.38%). Placing <em>Products on Rows</em> fits all key metrics on one screen with semantic ▲/▼ variance badges, while still offering a clean toggle for Monthly History (Jul–Nov 2026).
+        </div>
+
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Domestic Product Price &amp; Variance Breakdown</h2>
+            <p class="card-subtitle" id="tableSubtitle">Transposed product-row layout eliminates horizontal scrolling · Click view toggle for monthly Jul–Nov 2026 series</p>
+          </div>
+          <div class="segmented" id="tableViewToggle" role="group" aria-label="Table View Mode">
+            <button type="button" class="seg-btn active" data-view="summary">Product Summary (Recommended)</button>
+            <button type="button" class="seg-btn" data-view="monthly">Monthly History (Jul–Nov 2026)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="tableContainer">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       DATA MODEL FOR WIREFRAME PROTOTYPE
+       - Broken Rice ("broken") incorporates the exact Spot, Monthly THB/kg, MoM%,
+         and YoY% figures visible in the user's uploaded DIT PRICE screenshot.
+       - Other category tabs provide clearly labeled wireframe placeholder series
+         to demonstrate interactive Power BI slicer & cross-filtering behavior.
+       ========================================================================== */
+    const SERIES_COLORS = ['#0b4f59', '#d97706', '#2563eb', '#7c3aed', '#059669', '#dc2626'];
+
+    const PRODUCTS = [
+      // Real figures from uploaded screenshot (ปลายข้าว / Broken Rice)
+      {
+        id: 'a1_sup',
+        cat: 'broken',
+        name: 'ปข. A1.พิเศษ',
+        en: 'Broken White A1 Super',
+        crop: 'regular',
+        spot: 11.35,
+        dod: 0.00,
+        nov: 11.47,
+        oct: 10.58,
+        sep: 10.04,
+        aug: 9.31,
+        jul: 10.28,
+        mom: 8.41,
+        yoy: 41.78,
+        // 12-point representative trajectory (2021 -> Nov 2026) matching screenshot curve
+        trend: [12.1, 10.4, 12.8, 13.1, 14.2, 14.8, 13.5, 10.6, 8.1, 10.04, 10.58, 11.47]
+      },
+      {
+        id: 'a1_sup_new',
+        cat: 'broken',
+        name: 'ปข. A1.พิเศษ (ใหม่)',
+        en: 'Broken White A1 Super (New)',
+        crop: 'new',
+        spot: 11.35,
+        dod: 0.00,
+        nov: 11.47,
+        oct: 10.58,
+        sep: 10.04,
+        aug: 9.31,
+        jul: 10.28,
+        mom: 8.41,
+        yoy: 41.78,
+        trend: [12.0, 10.3, 12.7, 13.0, 14.1, 14.7, 13.4, 10.5, 8.1, 10.04, 10.58, 11.47]
+      },
+      {
+        id: 'a1_ext',
+        cat: 'broken',
+        name: 'ปข.เจ้า A1 เลิศ',
+        en: 'Broken White A1 Extra',
+        crop: 'regular',
+        spot: 12.55,
+        dod: 0.00,
+        nov: 12.67,
+        oct: 11.78,
+        sep: 11.13,
+        aug: 10.31,
+        jul: 11.28,
+        mom: 7.56,
+        yoy: 39.38,
+        trend: [12.8, 11.6, 13.6, 14.5, 17.2, 17.5, 15.1, 11.4, 9.1, 11.13, 11.78, 12.67]
+      },
+      {
+        id: 'a1_ext_new',
+        cat: 'broken',
+        name: 'ปข.เจ้า A1 เลิศ (ใหม่)',
+        en: 'Broken White A1 Extra (New)',
+        crop: 'new',
+        spot: 12.55,
+        dod: 0.00,
+        nov: 12.67,
+        oct: 11.78,
+        sep: 11.13,
+        aug: 10.31,
+        jul: 11.28,
+        mom: 7.56,
+        yoy: 39.38,
+        trend: [12.7, 11.4, 13.4, 14.3, 16.9, 17.1, 14.9, 11.2, 9.0, 11.13, 11.78, 12.67]
+      },
+      {
+        id: 'glut_a1',
+        cat: 'broken',
+        name: 'ปข.เหนียว A1',
+        en: 'Glutinous Broken A1 (Sample Monthly)',
+        crop: 'regular',
+        spot: 14.95, // Real Spot from screenshot KPI card 5
+        dod: 0.00,
+        nov: 15.10,
+        oct: 14.65,
+        sep: 15.40,
+        aug: 16.10,
+        jul: 16.45,
+        mom: 3.07,
+        yoy: -8.48,
+        trend: [17.6, 13.8, 18.9, 19.2, 22.4, 21.8, 21.5, 18.2, 16.5, 15.40, 14.65, 15.10]
+      },
+      // Sample placeholder records for other category tabs so prototype tabs feel alive
+      {
+        id: 'frag_100',
+        cat: 'fragrant',
+        name: 'ข้าวหอมมะลิ 100% ชั้น 2 (Sample)',
+        en: 'Hom Mali 100% Grade B (Sample)',
+        crop: 'regular',
+        spot: 28.50,
+        dod: 0.35,
+        nov: 28.40,
+        oct: 27.90,
+        sep: 27.50,
+        aug: 27.10,
+        jul: 26.80,
+        mom: 1.79,
+        yoy: 9.23,
+        trend: [24.5, 24.8, 25.4, 26.0, 26.9, 27.2, 26.5, 26.1, 26.8, 27.5, 27.9, 28.4]
+      },
+      {
+        id: 'frag_new',
+        cat: 'fragrant',
+        name: 'ข้าวหอมมะลิ (ใหม่) (Sample)',
+        en: 'Hom Mali New Crop (Sample)',
+        crop: 'new',
+        spot: 26.20,
+        dod: -0.38,
+        nov: 26.35,
+        oct: 26.80,
+        sep: 26.50,
+        aug: 26.00,
+        jul: 25.90,
+        mom: -1.68,
+        yoy: 6.25,
+        trend: [23.1, 23.4, 24.0, 24.6, 25.2, 25.8, 25.1, 24.9, 25.9, 26.5, 26.8, 26.35]
+      },
+      {
+        id: 'pathum_1',
+        cat: 'pathum',
+        name: 'ข้าวปทุมธานี 1 (Sample)',
+        en: 'Pathumthani Fragrant (Sample)',
+        crop: 'regular',
+        spot: 19.80,
+        dod: 0.00,
+        nov: 19.75,
+        oct: 19.20,
+        sep: 18.90,
+        aug: 18.50,
+        jul: 18.70,
+        mom: 2.86,
+        yoy: 14.16,
+        trend: [15.8, 16.1, 16.9, 17.5, 18.8, 19.1, 18.2, 17.3, 18.7, 18.9, 19.2, 19.75]
+      },
+      {
+        id: 'white_5',
+        cat: 'white',
+        name: 'ข้าวขาว 5% (Sample)',
+        en: 'White Rice 5% Broken (Sample)',
+        crop: 'regular',
+        spot: 15.40,
+        dod: -0.65,
+        nov: 15.55,
+        oct: 16.10,
+        sep: 16.80,
+        aug: 17.20,
+        jul: 17.60,
+        mom: -3.42,
+        yoy: -11.65,
+        trend: [13.9, 14.2, 16.4, 18.5, 20.8, 19.9, 18.7, 17.9, 17.6, 16.8, 16.1, 15.55]
+      },
+      {
+        id: 'parb_100',
+        cat: 'parboiled',
+        name: 'ข้าวนึ่ง 100% (Sample)',
+        en: 'Parboiled Rice 100% (Sample)',
+        crop: 'regular',
+        spot: 16.10,
+        dod: 0.00,
+        nov: 16.05,
+        oct: 15.85,
+        sep: 16.20,
+        aug: 16.60,
+        jul: 16.90,
+        mom: 1.26,
+        yoy: -5.03,
+        trend: [14.4, 14.9, 16.8, 18.2, 20.1, 19.4, 18.1, 17.2, 16.9, 16.2, 15.85, 16.05]
+      },
+      {
+        id: 'glut_10',
+        cat: 'glutinous',
+        name: 'ข้าวเหนียว 10% เมล็ดยาว (Sample)',
+        en: 'Glutinous Long Grain 10% (Sample)',
+        crop: 'regular',
+        spot: 21.30,
+        dod: 0.47,
+        nov: 21.15,
+        oct: 20.60,
+        sep: 20.20,
+        aug: 19.90,
+        jul: 19.75,
+        mom: 2.67,
+        yoy: 8.46,
+        trend: [18.5, 17.9, 19.4, 20.8, 22.6, 22.1, 20.4, 19.5, 19.75, 20.2, 20.6, 21.15]
+      }
+    ];
+
+    const CATEGORY_LABELS = {
+      fragrant: 'ข้าวหอม (Fragrant Rice · Sample)',
+      pathum: 'ข้าวปทุมฯ (Pathumthani · Sample)',
+      white: 'ข้าวขาว (White Rice · Sample)',
+      broken: 'ปลายข้าว (Broken Rice)',
+      parboiled: 'ข้าวนึ่ง (Parboiled · Sample)',
+      glutinous: 'ข้าวเหนียว (Glutinous · Sample)'
+    };
+
+    const TIME_LABELS_ALL = [
+      '2021-H1', '2021-H2', '2022', '2023-H1', '2023-H2',
+      '2024-H1', '2024-H2', '2025', '2026-Jul', '2026-Sep', '2026-Oct', '2026-Nov'
+    ];
+
+    // Application State
+    const state = {
+      page: 'DIT PRICE',
+      category: 'broken',
+      crop: 'regular',
+      horizon: 60,
+      selectedIds: ['a1_sup', 'a1_ext', 'glut_a1'],
+      varianceMetric: 'mom',
+      tableView: 'summary',
+      showNotes: true,
+      topNavLayout: false
+    };
+
+    // Formatters
+    const fmtPrice = (n) => Number(n).toFixed(2);
+    const fmtPct = (n) => {
+      const sign = n > 0 ? '+' : '';
+      return `${sign}${Number(n).toFixed(2)}%`;
+    };
+    const deltaClass = (n) => (n > 0.02 ? 'up' : n < -0.02 ? 'down' : 'flat');
+    const deltaArrow = (n) => (n > 0.02 ? '&#9650;' : n < -0.02 ? '&#9660;' : '&#8226;');
+
+    function getEligibleProducts() {
+      return PRODUCTS.filter((p) => {
+        if (p.cat !== state.category) return false;
+        if (state.crop !== 'all' && p.crop !== state.crop) return false;
+        return true;
+      });
+    }
+
+    function syncSelectedIds() {
+      const eligible = getEligibleProducts();
+      const eligibleIds = eligible.map((p) => p.id);
+      state.selectedIds = state.selectedIds.filter((id) => eligibleIds.includes(id));
+      if (state.selectedIds.length === 0 && eligible.length > 0) {
+        state.selectedIds = eligible.slice(0, 4).map((p) => p.id);
+      }
+    }
+
+    function getSelectedProducts() {
+      const eligible = getEligibleProducts();
+      return eligible.filter((p) => state.selectedIds.includes(p.id));
+    }
+
+    // Render Header & Breadcrumb
+    function renderHeader() {
+      const unitMap = {
+        'DIT PRICE': { title: 'DIT Domestic Rice Price Monitor (THB/kg)', crumb: 'Domestic Wholesale (DIT)' },
+        'ORYZA FOB': { title: 'ORYZA FOB Export Benchmark Wireframe (Sample View)', crumb: 'Export FOB Benchmark' },
+        'CPI PRICE': { title: 'Consumer Rice Price Index Wireframe (Sample View)', crumb: 'Consumer Price Index' }
+      };
+      const meta = unitMap[state.page] || unitMap['DIT PRICE'];
+      document.getElementById('pageTitle').textContent = meta.title;
+      document.getElementById('breadcrumbText').textContent =
+        `ORYZA HUB › ${meta.crumb} › ${CATEGORY_LABELS[state.category]}`;
+
+      const selected = getSelectedProducts();
+      if (selected.length > 0) {
+        const avgMom = selected.reduce((acc, p) => acc + p.mom, 0) / selected.length;
+        const avgDod = selected.reduce((acc, p) => acc + p.dod, 0) / selected.length;
+        const tone = avgMom >= 2 ? 'Firming / Bullish Recovery' : avgMom <= -1 ? 'Mild Bearish Pressure' : 'Neutral / Rangebound';
+        document.getElementById('sentimentText').textContent =
+          `Market Sentiment: ${tone} (${fmtPct(avgDod)} DoD | ${fmtPct(avgMom)} MoM)`;
+      }
+
+      // Active filter count badge
+      let filterChanges = 0;
+      if (state.category !== 'broken') filterChanges++;
+      if (state.crop !== 'regular') filterChanges++;
+      if (state.horizon !== 60) filterChanges++;
+      document.getElementById('activeFilterBadge').textContent = String(state.selectedIds.length + filterChanges);
+    }
+
+    // Render Sub-Product Filter Chips
+    function renderChips() {
+      const container = document.getElementById('productChips');
+      const eligible = getEligibleProducts();
+      container.innerHTML = '';
+
+      if (eligible.length === 0) {
+        container.innerHTML = '<span class="guardrail-note">No grades in this crop vintage — switch Crop filter to "All".</span>';
+        document.getElementById('selectionHint').textContent = '0 grades available';
+        return;
+      }
+
+      eligible.forEach((p, idx) => {
+        const isSelected = state.selectedIds.includes(p.id);
+        const color = SERIES_COLORS[idx % SERIES_COLORS.length];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chip-btn${isSelected ? ' selected' : ''}`;
+        btn.setAttribute('aria-pressed', String(isSelected));
+        btn.innerHTML = `
+          <span class="chip-dot" style="background:${isSelected ? '#2dd4bf' : color}"></span>
+          <span>${p.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (state.selectedIds.includes(p.id)) {
+            if (state.selectedIds.length > 1) {
+              state.selectedIds = state.selectedIds.filter((id) => id !== p.id);
+            }
+          } else {
+            state.selectedIds = [...state.selectedIds, p.id];
+          }
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+
+      const warn = state.selectedIds.length > 4
+        ? ' · Tip: Selecting ≤4 grades keeps trend lines easiest to compare'
+        : ' · Optimal ≤4 series selected for clarity';
+      document.getElementById('selectionHint').textContent =
+        `Comparing ${state.selectedIds.length} of ${eligible.length} grades${warn}`;
+    }
+
+    // Build inline SVG sparkline for KPI cards & table rows
+    function buildSparkline(values, strokeColor) {
+      const slice = values.slice(-6);
+      const min = Math.min(...slice);
+      const max = Math.max(...slice);
+      const range = max - min || 1;
+      const w = 78;
+      const h = 26;
+      const pts = slice.map((v, i) => {
+        const x = (i / (slice.length - 1)) * w;
+        const y = h - 3 - ((v - min) / range) * (h - 6);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+        <polyline fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+      </svg>`;
+    }
+
+    // Render 4 Executive KPI Cards
+    function renderKpis() {
+      const grid = document.getElementById('kpiGrid');
+      const selected = getSelectedProducts();
+      if (selected.length === 0) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No matching grades for this Crop Vintage filter. Try switching Crop to "All".</div>';
+        return;
+      }
+
+      const avgSpot = selected.reduce((s, p) => s + p.spot, 0) / selected.length;
+      const avgMom = selected.reduce((s, p) => s + p.mom, 0) / selected.length;
+      const avgYoy = selected.reduce((s, p) => s + p.yoy, 0) / selected.length;
+
+      const lead = selected[0];
+      const highest = [...selected].sort((a, b) => b.spot - a.spot)[0];
+      const lowest = [...selected].sort((a, b) => a.spot - b.spot)[0];
+      const spread = highest.spot - lowest.spot;
+
+      const cards = [
+        {
+          label: 'Selected Basket Avg Spot',
+          sub: `${selected.length} active grade(s)`,
+          val: fmtPrice(avgSpot),
+          unit: 'THB/kg',
+          d1Label: 'MoM',
+          d1: avgMom,
+          d2Label: 'YoY',
+          d2: avgYoy,
+          spark: lead.trend,
+          color: '#0b4f59'
+        },
+        {
+          label: `Benchmark: ${lead.name}`,
+          sub: `Nov Avg: ${fmtPrice(lead.nov)} THB/kg`,
+          val: fmtPrice(lead.spot),
+          unit: 'THB/kg',
+          d1Label: 'MoM',
+          d1: lead.mom,
+          d2Label: 'YoY',
+          d2: lead.yoy,
+          spark: lead.trend,
+          color: '#2563eb'
+        },
+        {
+          label: `Premium Grade: ${highest.name}`,
+          sub: `Nov Avg: ${fmtPrice(highest.nov)} THB/kg`,
+          val: fmtPrice(highest.spot),
+          unit: 'THB/kg',
+          d1Label: 'MoM',
+          d1: highest.mom,
+          d2Label: 'YoY',
+          d2: highest.yoy,
+          spark: highest.trend,
+          color: '#d97706'
+        },
+        {
+          label: 'High–Low Grade Spread',
+          sub: `${highest.name} vs ${lowest.name}`,
+          val: fmtPrice(spread),
+          unit: 'THB/kg',
+          d1Label: 'DoD',
+          d1: lead.dod,
+          d2Label: 'Spread',
+          d2: 0,
+          spark: highest.trend.map((v, i) => v - (lowest.trend[i] || 0)),
+          color: '#64748b'
+        }
+      ];
+
+      grid.innerHTML = cards.map((c, idx) => `
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-label">${c.label}</div>
+              <div class="kpi-sub">${c.sub}</div>
+            </div>
+            ${buildSparkline(c.spark, c.color)}
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value num">${c.val}<span class="kpi-unit">${c.unit}</span></div>
+          </div>
+          <div class="kpi-deltas num">
+            <span class="delta-pill ${deltaClass(c.d1)}">
+              <span aria-hidden="true">${deltaArrow(c.d1)}</span>
+              <span>${fmtPct(c.d1)} ${c.d1Label}</span>
+            </span>
+            ${idx < 3 ? `
+              <span class="delta-pill ${deltaClass(c.d2)}">
+                <span aria-hidden="true">${deltaArrow(c.d2)}</span>
+                <span>${fmtPct(c.d2)} ${c.d2Label}</span>
+              </span>
+            ` : `<span class="delta-pill flat">Range: ${fmtPrice(lowest.spot)}–${fmtPrice(highest.spot)}</span>`}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render SVG Line Chart Placeholder with Direct Labels & Hover Crosshair
+    function renderLineChart() {
+      const svg = document.getElementById('lineSvg');
+      const legend = document.getElementById('lineLegend');
+      const tooltip = document.getElementById('chartTooltip');
+      const eligible = getEligibleProducts();
+      const selected = getSelectedProducts();
+
+      if (selected.length === 0) {
+        svg.innerHTML = '';
+        legend.innerHTML = '';
+        return;
+      }
+
+      // Slice points based on Horizon preset
+      const pointCount = state.horizon === 6 ? 4 : state.horizon === 12 ? 6 : state.horizon === 36 ? 9 : 12;
+      const labels = TIME_LABELS_ALL.slice(-pointCount);
+
+      const horizonNames = { 6: '6M Window', 12: '1Y Window', 36: '3Y Window', 60: '5Y Window (2021–2026)' };
+      document.getElementById('lineChartSub').textContent =
+        `${horizonNames[state.horizon]} · Hover data points to inspect · Dashed line = Category Mean`;
+
+      // Compute Y scale
+      const allVals = selected.flatMap((p) => p.trend.slice(-pointCount));
+      const minVal = Math.floor(Math.min(...allVals) - 1.5);
+      const maxVal = Math.ceil(Math.max(...allVals) + 1.5);
+      const valSpan = Math.max(maxVal - minVal, 4);
+
+      const padL = 42;
+      const padR = 135; // Room for direct end-of-line series labels
+      const padT = 16;
+      const padB = 30;
+      const plotW = 720 - padL - padR;
+      const plotH = 260 - padT - padB;
+
+      const xAt = (i) => padL + (i / Math.max(pointCount - 1, 1)) * plotW;
+      const yAt = (v) => padT + plotH - ((v - minVal) / valSpan) * plotH;
+
+      let html = '';
+
+      // Horizontal gridlines (4 clean steps)
+      for (let g = 0; g <= 4; g++) {
+        const gv = minVal + (g / 4) * valSpan;
+        const gy = yAt(gv);
+        html += `
+          <line x1="${padL}" y1="${gy.toFixed(1)}" x2="${padL + plotW}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+          <text x="${padL - 8}" y="${(gy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748b">${gv.toFixed(1)}</text>
+        `;
+      }
+
+      // X-axis labels
+      labels.forEach((lbl, i) => {
+        if (pointCount > 7 && i % 2 !== 0 && i !== pointCount - 1) return;
+        const gx = xAt(i);
+        html += `<text x="${gx.toFixed(1)}" y="${260 - 8}" text-anchor="middle" font-size="11" fill="#64748b">${lbl}</text>`;
+      });
+
+      // Category average reference line
+      if (selected.length > 1) {
+        const avgPts = labels.map((_, i) => {
+          const idx = 12 - pointCount + i;
+          const mean = selected.reduce((s, p) => s + p.trend[idx], 0) / selected.length;
+          return `${xAt(i).toFixed(1)},${yAt(mean).toFixed(1)}`;
+        }).join(' ');
+        html += `<polyline fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" points="${avgPts}" />`;
+      }
+
+      // Series lines + end labels (with simple vertical collision avoidance)
+      const endLabels = [];
+      legend.innerHTML = '';
+
+      selected.forEach((p) => {
+        const colorIdx = eligible.findIndex((e) => e.id === p.id);
+        const color = SERIES_COLORS[Math.max(colorIdx, 0) % SERIES_COLORS.length];
+        const ptsArr = p.trend.slice(-pointCount).map((v, i) => ({ x: xAt(i), y: yAt(v), v }));
+        const poly = ptsArr.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
+
+        html += `<polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />`;
+
+        ptsArr.forEach((pt, i) => {
+          html += `<circle class="pt-hover" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4" fill="#ffffff" stroke="${color}" stroke-width="2" data-name="${p.name}" data-period="${labels[i]}" data-val="${fmtPrice(pt.v)}" style="cursor:pointer;" />`;
+        });
+
+        const last = ptsArr[ptsArr.length - 1];
+        endLabels.push({ y: last.y, x: last.x, text: `${p.name} (${fmtPrice(last.v)})`, color });
+
+        legend.innerHTML += `
+          <span class="legend-item">
+            <span class="legend-swatch" style="background:${color}"></span>
+            <span>${p.name}</span>
+          </span>
+        `;
+      });
+
+      // Space out direct right-edge labels so they never collide like the original screenshot
+      endLabels.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < endLabels.length; i++) {
+        if (endLabels[i].y - endLabels[i - 1].y < 14) {
+          endLabels[i].y = endLabels[i - 1].y + 14;
+        }
+      }
+      endLabels.forEach((lbl) => {
+        const shortText = lbl.text.length > 22 ? lbl.text.slice(0, 21) + '…' : lbl.text;
+        html += `<text x="${(lbl.x + 8).toFixed(1)}" y="${(lbl.y + 4).toFixed(1)}" font-size="11" font-weight="600" fill="${lbl.color}">${shortText}</text>`;
+      });
+
+      svg.innerHTML = html;
+
+      // Wire hover tooltips
+      svg.querySelectorAll('.pt-hover').forEach((circle) => {
+        circle.addEventListener('mouseenter', () => {
+          tooltip.innerHTML = `<strong>${circle.dataset.name}</strong><br>${circle.dataset.period}: <strong>${circle.dataset.val} THB/kg</strong>`;
+          tooltip.classList.add('visible');
+        });
+        circle.addEventListener('mouseleave', () => {
+          tooltip.classList.remove('visible');
+        });
+      });
+    }
+
+    // Render Secondary Ranked Bar Chart Placeholder
+    function renderVarianceChart() {
+      const list = document.getElementById('varianceBarList');
+      const eligible = getEligibleProducts();
+      if (eligible.length === 0) {
+        list.innerHTML = '<div class="empty-state">No grades to rank.</div>';
+        return;
+      }
+
+      const key = state.varianceMetric;
+      const sorted = [...eligible].sort((a, b) => b[key] - a[key]);
+      const maxAbs = Math.max(...sorted.map((p) => Math.abs(p[key])), 5);
+
+      list.innerHTML = sorted.map((p) => {
+        const val = p[key];
+        const widthPct = Math.max((Math.abs(val) / maxAbs) * 100, 4);
+        const fill = val >= 0 ? '#0d8291' : '#dc2626';
+        return `
+          <div class="bar-row">
+            <div class="bar-row-header num">
+              <span>${p.name}</span>
+              <span style="color:${val >= 0 ? 'var(--pos-ink)' : 'var(--neg-ink)'}">${fmtPct(val)}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${widthPct.toFixed(1)}%;background:${fill};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Redesigned Product-First Table (or Monthly History View)
+    function renderTable() {
+      const wrap = document.getElementById('tableContainer');
+      const eligible = getEligibleProducts();
+      if (eligible.length === 0) {
+        wrap.innerHTML = '<div class="empty-state">No rows match current Crop Vintage filter.</div>';
+        return;
+      }
+
+      if (state.tableView === 'summary') {
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Domestic Product Grade</th>
+                <th class="right">Spot (THB/kg)</th>
+                <th class="right">Nov 2026 Avg</th>
+                <th class="right">Oct 2026 Avg</th>
+                <th class="right">MoM %</th>
+                <th class="right">YoY %</th>
+                <th class="right">6M Trajectory</th>
+              </tr>
+            </thead>
+            <tbody class="num">
+              ${eligible.map((p, idx) => `
+                <tr>
+                  <td>
+                    <div class="grade-name">
+                      <span class="chip-dot" style="background:${SERIES_COLORS[idx % SERIES_COLORS.length]}"></span>
+                      <span>${p.name}</span>
+                      ${p.crop === 'new' ? '<span class="crop-tag">NEW CROP</span>' : ''}
+                    </div>
+                  </td>
+                  <td class="right"><strong>${fmtPrice(p.spot)}</strong></td>
+                  <td class="right">${fmtPrice(p.nov)}</td>
+                  <td class="right">${fmtPrice(p.oct)}</td>
+                  <td class="right">
+                    <span class="delta-pill ${deltaClass(p.mom)}">${deltaArrow(p.mom)} ${fmtPct(p.mom)}</span>
+                  </td>
+                  <td class="right">
+                    <span class="delta-pill ${deltaClass(p.yoy)}">${deltaArrow(p.yoy)} ${fmtPct(p.yoy)}</span>
+                  </td>
+                  <td class="right">${buildSparkline(p.trend, SERIES_COLORS[idx % SERIES_COLORS.length])}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      } else {
+        // Monthly History View (Jul 2026 - Nov 2026 from screenshot, clean & unclipped)
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Domestic Product Grade</th>
+                <th class="right">2026-Jul</th>
+                <th class="right">2026-Aug</th>
+                <th class="right">2026-Sep</th>
+                <th class="right">2026-Oct</th>
+                <th class="right">2026-Nov</th>
+                <th class="right">Nov MoM %</th>
+              </tr>
+            </thead>
+            <tbody class="num">
+              ${eligible.map((p) => `
+                <tr>
+                  <td><strong>${p.name}</strong></td>
+                  <td class="right">${fmtPrice(p.jul)}</td>
+                  <td class="right">${fmtPrice(p.aug)}</td>
+                  <td class="right">${fmtPrice(p.sep)}</td>
+                  <td class="right">${fmtPrice(p.oct)}</td>
+                  <td class="right"><strong>${fmtPrice(p.nov)}</strong></td>
+                  <td class="right">
+                    <span class="delta-pill ${deltaClass(p.mom)}">${deltaArrow(p.mom)} ${fmtPct(p.mom)}</span>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    function renderAll() {
+      syncSelectedIds();
+      renderHeader();
+      renderChips();
+      renderKpis();
+      renderLineChart();
+      renderVarianceChart();
+      renderTable();
+    }
+
+    // Event Wiring
+    document.querySelectorAll('#pageNav .nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#pageNav .nav-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.removeAttribute('aria-current');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-current', 'page');
+        state.page = btn.dataset.page;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('#categoryTabs .tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryTabs .tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.category = btn.dataset.cat;
+        state.selectedIds = [];
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('#cropFilter .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cropFilter .seg-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.crop = btn.dataset.crop;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('#horizonFilter .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#horizonFilter .seg-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.horizon = Number(btn.dataset.horizon);
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('#varianceMetricToggle .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#varianceMetricToggle .seg-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.varianceMetric = btn.dataset.metric;
+        renderVarianceChart();
+      });
+    });
+
+    document.querySelectorAll('#tableViewToggle .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tableViewToggle .seg-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tableView = btn.dataset.view;
+        renderTable();
+      });
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      state.category = 'broken';
+      state.crop = 'regular';
+      state.horizon = 60;
+      state.selectedIds = ['a1_sup', 'a1_ext', 'glut_a1'];
+
+      document.querySelectorAll('#categoryTabs .tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.cat === 'broken');
+      });
+      document.querySelectorAll('#cropFilter .seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.crop === 'regular');
+      });
+      document.querySelectorAll('#horizonFilter .seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.horizon === '60');
+      });
+      renderAll();
+    });
+
+    // Prototype UX Callouts & Alternative Layout Toggles
+    const btnNotes = document.getElementById('btnToggleNotes');
+    btnNotes.addEventListener('click', () => {
+      state.showNotes = !state.showNotes;
+      document.body.classList.toggle('show-ux-notes', state.showNotes);
+      btnNotes.setAttribute('aria-pressed', String(state.showNotes));
+      btnNotes.textContent = `UX Design Callouts: ${state.showNotes ? 'On' : 'Off'}`;
+    });
+
+    const btnLayout = document.getElementById('btnToggleLayout');
+    btnLayout.addEventListener('click', () => {
+      state.topNavLayout = !state.topNavLayout;
+      document.getElementById('appShell').classList.toggle('layout-topnav', state.topNavLayout);
+      btnLayout.setAttribute('aria-pressed', String(state.topNavLayout));
+      btnLayout.textContent = state.topNavLayout
+        ? 'Layout: Top Nav (Switch to Left Rail)'
+        : 'Layout: Left Rail (Switch to Top Nav)';
+    });
+
+    const btnMobileMenu = document.getElementById('btnMobileMenu');
+    btnMobileMenu.addEventListener('click', () => {
+      const nav = document.getElementById('sidebarNav');
+      const isOpen = nav.classList.toggle('mobile-open');
+      btnMobileMenu.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>

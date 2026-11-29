@@ -7,7 +7,7 @@
     "z": 2500,
     "height": 78.39953065415078,
     "width": 143.28190085068937,
-    "tabOrder": 9500
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "slicer",
@@ -92,7 +92,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'WoW'"
+                                "Value": "'YoY'"
                               }
                             }
                           ]

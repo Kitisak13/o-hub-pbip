@@ -368,6 +368,19 @@ table Dim_Product
 
 		annotation SummarizationSetBy = Automatic
 
+	/// รุ่นฤดูกาลข้าวสำหรับกรองข้าวปกติและข้าวใหม่บนหน้า DIT (ปกติ (Regular) / ข้าวใหม่ (ใหม่))
+	column 'Crop Vintage' =
+			IF(
+			    CONTAINSSTRING(Dim_Product[Product Name], "(ใหม่)") || CONTAINSSTRING(Dim_Product[Domestic Product Group], "(ใหม่)"),
+			    "New",
+			    "Current"
+			)
+		dataType: string
+		lineageTag: d8123456-7890-4abc-def0-123456789005
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Dim_Product = m
 		mode: import
 		source =

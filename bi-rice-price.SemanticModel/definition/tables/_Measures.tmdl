@@ -895,7 +895,7 @@ table _Measures
 			        DIVIDE(_Current - _Prior, _Prior),
 			        BLANK()
 			    )
-		formatString: +0.00%;-0.00%;0.00%
+		formatString: ▲ 0.00%;▼ 0.00%;● 0.00%
 		displayFolder: 06 Time Intelligence
 		lineageTag: 4f108291-a832-4731-9c63-b82749102834
 
@@ -929,7 +929,7 @@ table _Measures
 			        DIVIDE(_Current - _Prior, _Prior),
 			        BLANK()
 			    )
-		formatString: +0.00%;-0.00%;0.00%
+		formatString: ▲ 0.00%;▼ 0.00%;● 0.00%
 		displayFolder: 06 Time Intelligence
 		lineageTag: 38291047-5829-4c19-a928-392817462910
 
@@ -1987,7 +1987,7 @@ table _Measures
 			        DIVIDE(_Current - _Prior, _Prior),
 			        BLANK()
 			    )
-		formatString: +0.00%;-0.00%;0.00%
+		formatString: ▲ 0.00%;▼ 0.00%;● 0.00%
 		displayFolder: 06 Time Intelligence
 		lineageTag: e3000001-0001-4000-8000-000000000010
 
@@ -2007,7 +2007,7 @@ table _Measures
 			        DIVIDE(_Current - _Prior, _Prior),
 			        BLANK()
 			    )
-		formatString: +0.00%;-0.00%;0.00%
+		formatString: ▲ 0.00%;▼ 0.00%;● 0.00%
 		displayFolder: 06 Time Intelligence
 		lineageTag: e3000001-0001-4000-8000-000000000012
 
@@ -2104,6 +2104,83 @@ table _Measures
 		formatString: ▲ 0.00%;▼ 0.00%;● 0.00%
 		displayFolder: 03 Specific Sources\Domestic (CPI & DIT)
 		lineageTag: e3000001-0001-4000-8000-000000000023
+
+	/// สี Dynamic สำหรับตัวเลข MoM % ในตาราง Matrix หน้า Oryza (▲ สีเขียว #047857 / ▼ สีแดง #B91C1C / ● 0.00% สีเทา #64748B)
+	measure 'Price Oryza MoM Color' =
+			VAR _Pct = [Price Oryza MoM %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_Pct) || ABS(_Pct) < 0.00005, "#64748B",
+			        _Pct > 0, "#047857",
+			        _Pct < 0, "#B91C1C",
+			        "#64748B"
+			    )
+		displayFolder: 10. Text
+		lineageTag: e4000001-0001-4000-8000-000000000001
+
+	/// สี Dynamic สำหรับตัวเลข YoY % ในตาราง Matrix หน้า Oryza (▲ สีเขียว #047857 / ▼ สีแดง #B91C1C / ● 0.00% สีเทา #64748B)
+	measure 'Price Oryza YoY Color' =
+			VAR _Pct = [Price Oryza YoY %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_Pct) || ABS(_Pct) < 0.00005, "#64748B",
+			        _Pct > 0, "#047857",
+			        _Pct < 0, "#B91C1C",
+			        "#64748B"
+			    )
+		displayFolder: 10. Text
+		lineageTag: e4000001-0001-4000-8000-000000000002
+
+	/// สี Dynamic สำหรับตัวเลข MoM % ในตาราง Matrix หน้า CPI และ DIT (▲ สีเขียว #047857 / ▼ สีแดง #B91C1C / ● 0.00% สีเทา #64748B)
+	measure 'Price Domestic MoM Color' =
+			VAR _Pct = [Price Domestic MoM %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_Pct) || ABS(_Pct) < 0.00005, "#64748B",
+			        _Pct > 0, "#047857",
+			        _Pct < 0, "#B91C1C",
+			        "#64748B"
+			    )
+		displayFolder: 10. Text
+		lineageTag: e4000001-0001-4000-8000-000000000003
+
+	/// สี Dynamic สำหรับตัวเลข YoY % ในตาราง Matrix หน้า CPI และ DIT (▲ สีเขียว #047857 / ▼ สีแดง #B91C1C / ● 0.00% สีเทา #64748B)
+	measure 'Price Domestic YoY Color' =
+			VAR _Pct = [Price Domestic YoY %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_Pct) || ABS(_Pct) < 0.00005, "#64748B",
+			        _Pct > 0, "#047857",
+			        _Pct < 0, "#B91C1C",
+			        "#64748B"
+			    )
+		displayFolder: 10. Text
+		lineageTag: e4000001-0001-4000-8000-000000000004
+
+	/// หัวข้อกราฟแท่งจัดอันดับการเปลี่ยนแปลงราคา (Momentum Ranking Bar Chart)
+	measure 'Title Momentum Ranking' =
+			VAR _PeriodLabel = SELECTEDVALUE(Dim_Period_Comparison[Label], "DoD %")
+			VAR _PeriodDesc = SELECTEDVALUE(Dim_Period_Comparison[TooltipText], "1 Day Ago")
+			RETURN
+			    "Momentum Ranking (" & _PeriodLabel & " · " & _PeriodDesc & ")"
+		displayFolder: 10. Text
+		lineageTag: e4000001-0001-4000-8000-000000000005
+
+	/// ข้อความแสดงวันที่ข้อมูลล่าสุดสำหรับการ์ด As Of ในแถบเมนูซ้าย
+	measure 'As Of Label' =
+			VAR _Latest = [Latest Price Date]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Latest),
+			        "As of " & FORMAT(_Latest, "dd MMM yyyy"),
+			        "No Data"
+			    )
+		displayFolder: 10. Text
+		lineageTag: e4000001-0001-4000-8000-000000000006
 
 	column Dummy
 		dataType: int64

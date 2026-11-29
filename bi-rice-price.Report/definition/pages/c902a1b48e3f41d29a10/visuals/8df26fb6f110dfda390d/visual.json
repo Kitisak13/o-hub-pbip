@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8df26fb6f110dfda390d",
   "position": {
-    "x": 222.85714285714286,
-    "y": 192.85714285714286,
+    "x": 235,
+    "y": 198,
     "z": 9600,
-    "height": 58.571428571428577,
-    "width": 1057.1428571428571,
-    "tabOrder": 1000
+    "height": 55,
+    "width": 680,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -133,21 +133,21 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "6L"
                 }
               }
             },
             "fixedHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "26L"
+                  "Value": "22L"
                 }
               }
             },
             "fixedWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "178L"
+                  "Value": "150L"
                 }
               }
             },
@@ -264,6 +264,20 @@
           "selector": {
             "id": "default",
             "hierarchyMatching": 1
+          }
+        },
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "selection:selected"
           }
         }
       ],
@@ -409,7 +423,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
