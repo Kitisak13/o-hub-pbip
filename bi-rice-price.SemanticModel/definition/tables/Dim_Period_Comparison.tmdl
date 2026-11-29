@@ -62,10 +62,10 @@ table Dim_Period_Comparison
 				    "DaysOffset", INTEGER,
 				    "SortOrder", INTEGER,
 				    {
-				        { "DoD", "DoD %", "1 Day Ago", 1, 1 },
-				        { "WoW", "WoW %", "7 Days Ago", 7, 2 },
-				        { "MoM", "MoM %", "30 Days Ago", 30, 3 },
-				        { "YoY", "YoY %", "365 Days Ago", 365, 4 }
+				        { "1D", "DoD %", "1 Day Ago", 1, 1 },
+				        { "1W", "WoW %", "7 Days Ago", 7, 2 },
+				        { "1M", "MoM %", "30 Days Ago", 30, 3 },
+				        { "1Y", "YoY %", "365 Days Ago", 365, 4 }
 				    }
 				)
 

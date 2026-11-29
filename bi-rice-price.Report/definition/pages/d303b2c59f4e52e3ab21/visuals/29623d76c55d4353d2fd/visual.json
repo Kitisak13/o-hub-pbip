@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "29623d76c55d4353d2fd",
   "position": {
-    "x": 227.14285714285717,
-    "y": 155.71428571428572,
-    "z": 9500,
-    "height": 350,
-    "width": 1028.5714285714287,
+    "x": 227.08829568788502,
+    "y": 168.96450572015254,
+    "z": 0,
+    "height": 339.28072748606633,
+    "width": 1028.6559108242886,
     "tabOrder": 0
   },
   "visual": {

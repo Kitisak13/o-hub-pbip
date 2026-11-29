@@ -1944,13 +1944,13 @@ table _Measures
 
 	/// เปอร์เซ็นต์การเปลี่ยนแปลงราคาข้าวในประเทศ (CPI / DIT) ตามปุ่มช่วงเวลาที่เลือก (DoD / WoW / MoM / YoY)
 	measure 'Price Domestic Period Change %' =
-			VAR _Period = SELECTEDVALUE(Dim_Period_Comparison[Period], "DoD")
+			VAR _Period = SELECTEDVALUE(Dim_Period_Comparison[Period], "1D")
 			RETURN
 			    SWITCH(
 			        _Period,
-			        "WoW", [Price Domestic Change 7D %],
-			        "MoM", [Price Domestic Change 30D %],
-			        "YoY", [Price Domestic Change 365D %],
+			        "1W", [Price Domestic Change 7D %],
+			        "1M", [Price Domestic Change 30D %],
+			        "1Y", [Price Domestic Change 365D %],
 			        [Price Domestic Change 1D %]
 			    )
 		formatString: ▲ 0.00%;▼ 0.00%;● 0.00%

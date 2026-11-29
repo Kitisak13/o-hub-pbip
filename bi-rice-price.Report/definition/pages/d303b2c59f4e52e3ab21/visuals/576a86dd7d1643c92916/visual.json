@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "576a86dd7d1643c92916",
   "position": {
-    "x": 222.85714285714286,
-    "y": 114.28571428571429,
-    "z": 9700,
-    "height": 41.428571428571431,
-    "width": 735.71428571428578,
+    "x": 202.75740686418305,
+    "y": 21.627456732179525,
+    "z": 11000,
+    "height": 40.551481372836612,
+    "width": 790.7538867703139,
     "tabOrder": 3000
   },
   "visual": {
@@ -84,7 +84,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'ข้าวเหนียว'"
+                                "Value": "'ข้าวขาว'"
                               }
                             }
                           ]
@@ -109,7 +109,7 @@
             "strictSingleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -211,14 +211,14 @@
             "rectangleRoundedCurve": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "10L"
                 }
               }
             },
             "rectangleRoundedCurveCustomStyle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -280,17 +280,17 @@
                 }
               }
             },
-            "leftMargin": {
+            "rightMargin": {
               "expr": {
                 "Literal": {
                   "Value": "8L"
                 }
               }
             },
-            "rightMargin": {
+            "leftMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "8L"
+                  "Value": "0L"
                 }
               }
             }
@@ -474,11 +474,17 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 5,
-                      "Percent": -0.5
+                    "Literal": {
+                      "Value": "'#E9EEEE'"
                     }
                   }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -506,7 +512,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "13D"
                 }
               }
             },
@@ -689,6 +695,21 @@
           "selector": {
             "id": "selection:selected"
           }
+        },
+        {
+          "properties": {
+            "verticalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default",
+            "hierarchyMatching": 1
+          }
         }
       ],
       "background": [
@@ -744,6 +765,21 @@
               }
             ],
             "id": "selection:selected",
+            "hierarchyMatching": 1
+          }
+        },
+        {
+          "properties": {
+            "wrapContent": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default",
             "hierarchyMatching": 1
           }
         }
@@ -1095,14 +1131,14 @@
                 }
               }
             },
-            "left": {
+            "right": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             },
-            "right": {
+            "left": {
               "expr": {
                 "Literal": {
                   "Value": "0D"

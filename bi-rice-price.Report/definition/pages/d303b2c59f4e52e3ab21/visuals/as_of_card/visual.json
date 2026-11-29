@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "as_of_card",
   "position": {
-    "x": 32.857142857142861,
-    "y": 571.42857142857144,
-    "z": 4500,
-    "height": 45.714285714285715,
-    "width": 170,
+    "x": 31.089469052508068,
+    "y": 669.09944265180411,
+    "z": 4000,
+    "height": 21.627456732179525,
+    "width": 170.31622176591375,
     "tabOrder": 1000
   },
   "visual": {
@@ -150,6 +150,26 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
                 }
               }
             }
