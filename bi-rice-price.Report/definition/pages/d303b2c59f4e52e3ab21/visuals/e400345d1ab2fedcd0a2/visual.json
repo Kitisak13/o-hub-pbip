@@ -22,11 +22,17 @@
                     "value": "Report Views  ",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#f6f8fb"
+                      "color": "#cccccc"
                     }
                   },
                   {
-                    "value": "    ",
+                    "value": "  ",
+                    "textStyle": {
+                      "color": "#cccccc"
+                    }
+                  },
+                  {
+                    "value": "  ",
                     "textStyle": {
                       "color": "#f6f8fb"
                     }

@@ -4,3 +4,5 @@
 *.tmp
 .agents/
 z_request/
+ux_review/
+da_review/
