@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "77defedc58492f05c727",
   "position": {
-    "x": 33.792901144030509,
-    "y": 606.92050454678792,
-    "z": 4000,
-    "height": 78.39953065415078,
+    "x": 35.144617189791731,
+    "y": 605.56878850102669,
+    "z": 2000,
+    "height": 52.716925784687589,
     "width": 160.85420944558521,
-    "tabOrder": 6000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "actionButton",
@@ -540,6 +540,20 @@
               "expr": {
                 "Literal": {
                   "Value": "16D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
                 }
               }
             }

@@ -4,10 +4,10 @@
   "position": {
     "x": 231.78909166268861,
     "y": 509.88587788367397,
-    "z": 3000,
+    "z": 2000,
     "height": 191.94367849809328,
     "width": 1027.3041947785275,
-    "tabOrder": 5000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -163,7 +163,7 @@
                   "expr": {
                     "ThemeDataColor": {
                       "ColorId": 5,
-                      "Percent": 0.6
+                      "Percent": 0
                     }
                   }
                 }
@@ -187,18 +187,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
                 }
               }
             }

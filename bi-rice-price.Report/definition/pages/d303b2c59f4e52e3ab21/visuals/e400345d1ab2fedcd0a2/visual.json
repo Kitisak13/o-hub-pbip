@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e400345d1ab2fedcd0a2",
   "position": {
-    "x": 13.517160457609002,
-    "y": 111.5446678847357,
-    "z": 14000,
+    "x": 16.220592549134643,
+    "y": 112.19243179818129,
+    "z": 15000,
     "height": 29.737753006746846,
     "width": 182.48166617776474,
     "tabOrder": 13000
@@ -19,26 +19,27 @@
               {
                 "textRuns": [
                   {
-                    "value": "Report Views  ",
+                    "value": "Report Views   ",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#cccccc"
+                      "color": "#bdeeee"
                     }
                   },
                   {
-                    "value": "  ",
+                    "value": "       ",
                     "textStyle": {
-                      "color": "#cccccc"
+                      "fontSize": "12pt",
+                      "color": "#004040"
                     }
                   },
                   {
-                    "value": "  ",
+                    "value": " ",
                     "textStyle": {
-                      "color": "#f6f8fb"
+                      "color": "#006060"
                     }
                   },
                   {
-                    "value": "             ",
+                    "value": "        ",
                     "textStyle": {
                       "color": "#ffffff"
                     }

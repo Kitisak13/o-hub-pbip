@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1e1a67f4dd9eab4cf47e",
   "position": {
-    "x": 1208.3355206003584,
-    "y": 110.53695865141124,
-    "z": 9900,
-    "height": 45.42614739099092,
-    "width": 46.940352304023953,
-    "tabOrder": 8000
+    "x": 227.08829568788508,
+    "y": 0,
+    "z": 1000,
+    "height": 45.958345555881493,
+    "width": 54.068641830448811,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "actionButton",
@@ -260,9 +260,23 @@
             }
           }
         }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reset Date'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "f59128c7230064c0cbbf",
   "howCreated": "InsertVisualButton"
 }

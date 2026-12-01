@@ -3,10 +3,10 @@
   "name": "29623d76c55d4353d2fd",
   "position": {
     "x": 227.08829568788502,
-    "y": 155.44734526254032,
-    "z": 9500,
-    "height": 350,
-    "width": 696,
+    "y": 168.96450572015254,
+    "z": 0,
+    "height": 339.28072748606633,
+    "width": 1028.6559108242886,
     "tabOrder": 0
   },
   "visual": {
@@ -257,6 +257,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'dashed'"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -1225,7 +1232,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F766E'"
+                      "Value": "'#F8FAFC'"
                     }
                   }
                 }
@@ -1240,14 +1247,14 @@
             "spaceAboveSubtitle": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "10D"
                 }
               }
             },
             "spaceAbovePlotArea": {
               "expr": {
                 "Literal": {
-                  "Value": "62D"
+                  "Value": "20D"
                 }
               }
             }
@@ -1273,14 +1280,14 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "11D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "10D"
                 }
               }
             }

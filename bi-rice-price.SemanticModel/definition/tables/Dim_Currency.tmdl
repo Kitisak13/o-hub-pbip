@@ -6,6 +6,7 @@ table Dim_Currency
 		lineageTag: cebe75c5-7a9e-4122-bfa1-843ab0a46e5c
 		summarizeBy: none
 		sourceColumn: Currency Code
+		sortByColumn: CurrencyOrder
 
 		annotation SummarizationSetBy = Automatic
 
@@ -14,6 +15,24 @@ table Dim_Currency
 		lineageTag: cf370a1f-5c28-4a04-b8af-c60bd0e8f46c
 		summarizeBy: none
 		sourceColumn: Currency Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// ลำดับการแสดงสกุลเงินหลัก (1=USD, 2=CNY, 3=EUR, 4=SGD)
+	column CurrencyOrder =
+			SWITCH(
+			    Dim_Currency[Currency Name],
+			    "United States Dollar", 1,
+			    "Chinese Yuan Renminbi", 2,
+			    "Euro", 3,
+			    "Singapore Dollar", 4,
+			    99
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cebe75c5-7a9e-4122-bfa1-843ab0a46e5d
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 

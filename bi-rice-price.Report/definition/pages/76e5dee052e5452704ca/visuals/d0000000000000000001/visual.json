@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d0000000000000000001",
   "position": {
-    "x": 28,
-    "y": 20,
-    "z": 7500,
-    "height": 58,
-    "width": 178,
-    "tabOrder": 9000
+    "x": 31.089469052508068,
+    "y": 21.627456732179525,
+    "z": 6000,
+    "height": 82.454678791434446,
+    "width": 173.0196538574362,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "textbox",
@@ -33,15 +33,14 @@
               {
                 "textRuns": [
                   {
-                    "value": "RICE & FX INTELLIGENCE",
+                    "value": "   Rice Price Intelligence",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#b2dfdb"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "color": "#e6e6e6"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "center"
+                ]
               }
             ]
           }
@@ -82,6 +81,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
