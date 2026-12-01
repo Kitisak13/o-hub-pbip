@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "576a86dd7d1643c92916",
   "position": {
-    "x": 202.75740686418305,
-    "y": 21.627456732179525,
+    "x": 203.51815117958594,
+    "y": 22.087241213288397,
     "z": 11000,
-    "height": 41.903197418597827,
-    "width": 790.7538867703139,
+    "height": 41.019162253249881,
+    "width": 763.58748194511315,
     "tabOrder": 3000
   },
   "visual": {
@@ -164,7 +164,7 @@
             "columnCount": {
               "expr": {
                 "Literal": {
-                  "Value": "7L"
+                  "Value": "6L"
                 }
               }
             },
@@ -512,7 +512,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -680,7 +680,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -1162,7 +1162,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Price Domestic (THB/kg)"
+            "Property": "Price Oryza (USD/ton)"
           }
         },
         "type": "Advanced",
@@ -1189,7 +1189,7 @@
                               "Source": "d"
                             }
                           },
-                          "Property": "Price Domestic (THB/kg)"
+                          "Property": "Price Oryza (USD/ton)"
                         }
                       },
                       "Right": {

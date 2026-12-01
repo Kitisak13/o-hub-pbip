@@ -3,9 +3,9 @@
   "name": "8df26fb6f110dfda390d",
   "position": {
     "x": 235.19859196245233,
-    "y": 213.5711352302728,
+    "y": 210.86770313875036,
     "z": 10000,
-    "height": 28.386036960985628,
+    "height": 62.178938105016137,
     "width": 1020.5456145497213,
     "tabOrder": 2000
   },
@@ -91,7 +91,7 @@
             "columnCount": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "7L"
                 }
               }
             },
@@ -112,7 +112,7 @@
             "showFixedSize": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -850,7 +850,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Price Domestic (THB/kg)"
+            "Property": "Price Oryza (USD/ton)"
           }
         },
         "type": "Advanced",
@@ -877,7 +877,7 @@
                               "Source": "d"
                             }
                           },
-                          "Property": "Price Domestic (THB/kg)"
+                          "Property": "Price Oryza (USD/ton)"
                         }
                       },
                       "Right": {

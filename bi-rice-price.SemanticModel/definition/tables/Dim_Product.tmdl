@@ -354,10 +354,10 @@ table Dim_Product
 			        "ข้าวอื่นๆ", 7,
 			        "Fragrant Rice", 8,
 			        "White Rice-High", 9,
-			        "Medium Grain", 10,
-			        "White Rice-Low", 11,
-			        "Broken Rice", 12,
-			        "Parboiled Rice", 13,
+			        "Medium Grain", 13,
+			        "White Rice-Low", 10,
+			        "Broken Rice", 11,
+			        "Parboiled Rice", 12,
 			        99
 			    )
 		dataType: int64

@@ -349,7 +349,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#005F73'"
+                      "Value": "'#0F766E'"
                     }
                   }
                 }
@@ -390,7 +390,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0A9396'"
+                      "Value": "'#16A34A'"
                     }
                   }
                 }
@@ -431,7 +431,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E63946'"
+                      "Value": "'#DC2626'"
                     }
                   }
                 }
@@ -472,7 +472,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7209B7'"
+                      "Value": "'#7C3AED'"
                     }
                   }
                 }
@@ -513,7 +513,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FB8500'"
+                      "Value": "'#EA580C'"
                     }
                   }
                 }
@@ -554,7 +554,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3A0CA3'"
+                      "Value": "'#92400E'"
                     }
                   }
                 }
@@ -595,7 +595,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D4ED8'"
+                      "Value": "'#2563EB'"
                     }
                   }
                 }
@@ -636,7 +636,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2A9D8F'"
+                      "Value": "'#CA8A04'"
                     }
                   }
                 }
@@ -677,7 +677,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4CC9F0'"
+                      "Value": "'#0284C7'"
                     }
                   }
                 }
@@ -718,7 +718,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F72585'"
+                      "Value": "'#DB2777'"
                     }
                   }
                 }
@@ -759,7 +759,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0A9396'"
+                      "Value": "'#0F766E'"
                     }
                   }
                 }
@@ -800,7 +800,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E63946'"
+                      "Value": "'#DC2626'"
                     }
                   }
                 }
@@ -841,7 +841,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FB8500'"
+                      "Value": "'#EA580C'"
                     }
                   }
                 }
@@ -882,7 +882,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7209B7'"
+                      "Value": "'#7C3AED'"
                     }
                   }
                 }
@@ -923,7 +923,48 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D4ED8'"
+                      "Value": "'#2563EB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dim_Product"
+                          }
+                        },
+                        "Property": "Product Name"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'U.S. 15% broken'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2563EB'"
                     }
                   }
                 }
@@ -964,7 +1005,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0A9396'"
+                      "Value": "'#0F766E'"
                     }
                   }
                 }
@@ -1005,7 +1046,48 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FB8500'"
+                      "Value": "'#0F766E'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dim_Product"
+                          }
+                        },
+                        "Property": "Product Name"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Thailand parboiled 100% stxd'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EA580C'"
                     }
                   }
                 }
@@ -1046,7 +1128,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7209B7'"
+                      "Value": "'#7C3AED'"
                     }
                   }
                 }
@@ -1087,7 +1169,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D4ED8'"
+                      "Value": "'#2563EB'"
                     }
                   }
                 }
@@ -1128,7 +1210,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2A9D8F'"
+                      "Value": "'#DC2626'"
                     }
                   }
                 }
@@ -1169,7 +1251,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4CC9F0'"
+                      "Value": "'#DB2777'"
                     }
                   }
                 }
@@ -1210,7 +1292,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0A9396'"
+                      "Value": "'#0F766E'"
                     }
                   }
                 }
@@ -1251,7 +1333,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E63946'"
+                      "Value": "'#DC2626'"
                     }
                   }
                 }
@@ -1292,7 +1374,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0A9396'"
+                      "Value": "'#0F766E'"
                     }
                   }
                 }
@@ -1333,7 +1415,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E63946'"
+                      "Value": "'#DC2626'"
                     }
                   }
                 }
@@ -1374,7 +1456,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FB8500'"
+                      "Value": "'#EA580C'"
                     }
                   }
                 }
@@ -1415,7 +1497,48 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7209B7'"
+                      "Value": "'#7C3AED'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dim_Product"
+                          }
+                        },
+                        "Property": "Product Name"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'India 100% Broken stxd'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7C3AED'"
                     }
                   }
                 }
@@ -1456,7 +1579,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7481F9'"
+                      "Value": "'#2563EB'"
                     }
                   }
                 }
@@ -1497,7 +1620,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D4ED8'"
+                      "Value": "'#2563EB'"
                     }
                   }
                 }
@@ -1538,7 +1661,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F72585'"
+                      "Value": "'#DB2777'"
                     }
                   }
                 }
@@ -1564,48 +1687,6 @@
                     "Right": {
                       "Literal": {
                         "Value": "'Italy risotto'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 8,
-                      "Percent": 0.2
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Dim_Product"
-                          }
-                        },
-                        "Property": "Product Name"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'India 100% Broken stxd'"
                       }
                     }
                   }
